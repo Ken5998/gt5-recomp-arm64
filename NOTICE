@@ -1,0 +1,25 @@
+gt5-recomp-arm64
+https://github.com/Ken5998/gt5-recomp-arm64
+
+Copyright (c) 2026 Kenan Kasumović
+
+The scripts and tests here are licensed under the MIT License (see LICENSE).
+scripts/add-to-steam.py comes from https://github.com/Ken5998/fifa-street-arm64
+(same author and license).
+
+This repository sets up GT5 Recomp, the static recompilation of the
+PlayStation 3 version of Gran Turismo 5 by MormonFTP-hub and contributors:
+https://github.com/MormonFTP-hub/gt5-recomp
+GT5 Recomp is MIT licensed. It is not stored here: the scripts clone it from
+its own repository on your machine and run its own setup there. Nothing
+built from it is published here: you build the game yourself from your own
+copy.
+
+ps3recomp: https://github.com/sp00nznet/ps3recomp
+Copyright (c) 2026 Ned Heller / sp00nznet and contributors, MIT License.
+GT5 Recomp fetches and patches it at build time.
+
+Gran Turismo is a trademark of Sony Interactive Entertainment. This project
+is not affiliated with Sony Interactive Entertainment or Polyphony Digital.
+No game files are included: you need your own PlayStation 3 copy of
+Gran Turismo 5.

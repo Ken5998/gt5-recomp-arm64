@@ -1,0 +1,8 @@
+# Never commit anything from the game or generated from it.
+*.iso
+*.ISO
+*.dkey
+*.elf
+*.BIN
+*.SFO
+__pycache__/
