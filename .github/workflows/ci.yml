@@ -1,0 +1,59 @@
+name: CI
+
+# Checks the SteamOS install (steamos/install-gt5.sh) on Ubuntu 24.04, which stands in for both SteamOS and
+# the Ubuntu 24.04 distrobox the script makes (tests/shims). No game files are involved: the disc is a
+# small stand-in made by tests/make-test-disc.py. Weekly, the run against the real gt5-recomp also tells
+# when an upstream change breaks the install.
+
+on:
+  # Every branch: work reaches main without pull requests, once this is green.
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: shellcheck
+        run: shellcheck steamos/*.sh tests/*.sh tests/shims/*
+      - name: Python
+        run: python3 -m py_compile scripts/*.py tests/*.py
+
+  extract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tools
+        run: sudo apt-get update -q && sudo apt-get install -y -q xorriso python3-cryptography
+      - name: The disc copy (decrypted and Redump images, folders, resuming)
+        run: bash tests/extract-tests.sh
+
+  steamos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tools
+        run: sudo apt-get update -q && sudo apt-get install -y -q xorriso python3-cryptography
+      - name: The install with a stand-in gt5-recomp
+        run: bash tests/steamos-install-test.sh
+
+  upstream:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tools
+        run: sudo apt-get update -q && sudo apt-get install -y -q xorriso python3-cryptography
+      - name: The install with the real gt5-recomp, up to its executable check
+        run: bash tests/steamos-install-test.sh upstream

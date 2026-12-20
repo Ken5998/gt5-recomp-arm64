@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Test stand-in for distrobox: the "box" is this machine itself (an Ubuntu 24.04 runner, like the real box).
+state="${SHIM_STATE:?}/boxes"
+case "${1:-}" in
+    list)
+        echo "ID           | NAME                 | STATUS             | IMAGE"
+        if [ -f "$state" ]; then
+            while read -r b; do printf '\033[32mabc123       | %-20s | Up 1 minute        | ubuntu:24.04\033[0m\n' "$b"; done < "$state"
+        fi
+        exit 0 ;;
+    create)
+        shift
+        while [ $# -gt 0 ]; do [ "$1" = --name ] && echo "$2" >> "$state"; shift; done
+        echo "(stand-in) box made"
+        exit 0 ;;
+    enter)
+        shift
+        while [ $# -gt 0 ] && [ "$1" != -- ]; do shift; done
+        shift
+        exec "$@" ;;
+esac
+echo "stand-in distrobox: unknown command $*" >&2
+exit 1

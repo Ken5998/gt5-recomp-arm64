@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Test stand-in for systemd-run --user: runs the command in the background, output appended to the log.
+envs=() out=/dev/null unit=x dir=.
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --setenv=*) envs+=("${1#--setenv=}") ;;
+        --unit=*) unit="${1#--unit=}" ;;
+        --working-directory=*) dir="${1#--working-directory=}" ;;
+        -p) case "$2" in StandardOutput=append:*) out="${2#StandardOutput=append:}" ;; esac; shift ;;
+        --user|--quiet|--collect) ;;
+        *) break ;;
+    esac
+    shift
+done
+cd "$dir" || exit 1
+nohup env "${envs[@]}" "$@" >> "$out" 2>&1 < /dev/null &
+echo $! > "${SHIM_STATE:?}/unit-$unit.pid"

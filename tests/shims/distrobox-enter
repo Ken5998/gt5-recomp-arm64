@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Test stand-in for distrobox-enter: runs the command here.
+while [ $# -gt 0 ] && [ "$1" != -- ]; do shift; done
+shift
+exec "$@"

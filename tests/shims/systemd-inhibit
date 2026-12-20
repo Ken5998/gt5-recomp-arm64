@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Test stand-in for systemd-inhibit: runs the command.
+while [ $# -gt 0 ]; do case "$1" in --*) shift ;; *) break ;; esac; done
+exec "$@"

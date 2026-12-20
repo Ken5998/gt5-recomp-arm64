@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Test stand-in for systemctl --user: show-environment and is-active of a systemd-run stand-in's job.
+case "$*" in
+    "--user show-environment") exit 0 ;;
+    "--user is-active --quiet "*)
+        pid="$(cat "${SHIM_STATE:?}/unit-${*: -1}.pid" 2>/dev/null)" || exit 3
+        state="$(awk '{ print $3 }' "/proc/$pid/stat" 2>/dev/null)"
+        [ -n "$state" ] && [ "$state" != Z ]
+        exit ;;
+esac
+echo "stand-in systemctl: unknown command $*" >&2
+exit 1
